@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Book Recommender</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<header class="header">
+  <h1>📖 Book Recommendation System</h1>
+  <p class="subtitle">Discover your next favorite read, powered by content-based filtering</p>
+</header>
+
+<main class="container">
+
+  <div class="search-box">
+    <div class="autocomplete-wrapper">
+      <input type="text" id="bookInput" placeholder="Type a book title... e.g. Harry Potter" autocomplete="off">
+      <div id="suggestions" class="suggestions"></div>
+    </div>
+    <button id="recommendBtn">Get Recommendations</button>
+  </div>
+
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <p>Finding great books for you...</p>
+  </div>
+
+  <div id="errorBox" class="error hidden"></div>
+
+  <section id="selectedSection" class="selected-section hidden">
+    <h2 class="section-title">You selected</h2>
+    <div id="selectedBook" class="selected-card"></div>
+  </section>
+
+  <section id="resultsSection" class="results-section hidden">
+    <h2 class="section-title">Recommended For You</h2>
+    <div id="resultsGrid" class="results-grid"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Built with Flask &middot; TF-IDF + Cosine Similarity &middot; Cover images via Open Library API</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
